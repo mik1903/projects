@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08142f"><meta name="description" content="MJ Studios by Mihir Jariwala. Selected websites, mobile apps, and games.">
+<style>
+  #mj-loader{display:none}
+  html.mj-loading{overflow:hidden;background:#08142f}
+  html.mj-loading #mj-site{visibility:hidden}
+  html.mj-loading #mj-loader,#mj-loader.mj-revealing{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#08142f;color:#fff}
+  #mj-loader video{display:block;width:min(70vw,55vh,25rem);height:auto;aspect-ratio:1;filter:grayscale(1) invert(1) contrast(1.35);mix-blend-mode:screen}
+  #mj-loader button{position:absolute;bottom:max(1rem,env(safe-area-inset-bottom));right:max(1rem,env(safe-area-inset-right));min-height:44px;padding:.5rem 1rem;border:1px solid #5978b5;background:#152955;border-radius:99px;color:#f5f8ff;font:500 .875rem system-ui,sans-serif}
+  #mj-loader button:focus-visible{outline:2px solid #a7c9ff;outline-offset:3px}
+  #mj-loader.mj-revealing{opacity:0;pointer-events:none;transition:opacity .28s ease}
+  @media(prefers-reduced-motion:reduce){html.mj-loading{overflow:auto}html.mj-loading #mj-site{visibility:visible}html.mj-loading #mj-loader,#mj-loader.mj-revealing{display:none}}
+</style>
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('mj-loading');
+    window.setTimeout(() => document.documentElement.classList.remove('mj-loading'), 7000);
+  }
+</script>
+<title>MJ Studios | Web, Apps & Games</title><link rel="icon" href="mj-brush-mark.webp"><link rel="stylesheet" href="style.css?v=15"><script src="app.js?v=15" defer></script>
+</head>
+<body>
+<div id="mj-loader" role="region" aria-label="MJ Studios opening animation">
+  <video muted playsinline preload="none" width="640" height="640" aria-hidden="true"></video>
+  <button type="button">Skip intro</button>
+</div>
+<script>
+  (() => {
+    const root = document.documentElement;
+    if (!root.classList.contains('mj-loading')) return;
+    const loader = document.getElementById('mj-loader');
+    const video = loader.querySelector('video');
+    const skip = loader.querySelector('button');
+    let finished = false;
+    let revealTimer;
+    const dismiss = (fromKeyboard = false, fade = true) => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(revealTimer);
+      if (fade) loader.classList.add('mj-revealing');
+      root.classList.remove('mj-loading');
+      video.pause();
+      if (fromKeyboard) document.querySelector('#mj-site header .brand')?.focus({preventScroll:true});
+      setTimeout(() => loader.remove(), fade ? 320 : 0);
+    };
+    const mediaError = () => dismiss(false, false);
+    const startupTimer = setTimeout(mediaError, 2000);
+    video.addEventListener('playing', () => {
+      clearTimeout(startupTimer);
+      revealTimer = setTimeout(() => dismiss(), 5000);
+    }, {once:true});
+    video.addEventListener('ended', () => {
+      if (document.readyState === 'complete') dismiss();
+      else {
+        clearTimeout(revealTimer);
+        window.addEventListener('load', () => dismiss(), {once:true});
+        revealTimer = setTimeout(() => dismiss(), 600);
+      }
+    }, {once:true});
+    video.addEventListener('error', mediaError, {once:true});
+    skip.addEventListener('click', event => { clearTimeout(startupTimer); dismiss(event.detail === 0); });
+    loader.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { clearTimeout(startupTimer); dismiss(true); }
+    });
+    video.muted = true;
+    video.src = 'mj-loader-one-stroke.mp4';
+    const playback = video.play();
+    if (playback) playback.catch(mediaError);
+  })();
+</script>
+<div id="mj-site">
+<a class="skip" href="#work">Skip to projects</a>
+<header class="site-header" id="top">
+<nav aria-label="Main navigation">
+<a class="brand" href="#top"><img src="mj-brush-mark.webp" width="40" height="40" alt=""><span>MJ Studios</span></a>
+<a class="navwork" href="#work">Selected work</a><a class="navindex" href="#index">Index</a><a class="pill" href="https://github.com/miku1113">GitHub</a>
+</nav>
+</header>
+<main>
+<div class="opening">
+<section class="studio-hero" aria-labelledby="hero-title">
+  <div class="studio-hero-shell wrap">
+    <div class="studio-hero-copy">
+      <p class="studio-hero-kicker">MJ Studios · Independent digital practice</p>
+      <h1 id="hero-title">Digital work.<br> Real character<span>.</span></h1>
+    </div>
+    <div class="studio-hero-foot">
+      <p>Portfolio sites, online stores, mobile apps and games.</p>
+      <a class="studio-primary" href="#work">Explore selected work</a>
+    </div>
+  </div>
+</section>
+<div class="dawn" aria-hidden="true"></div>
+</div>
+<section id="work" class="wrap work" aria-labelledby="work-heading">
+<div class="section-head"><div><p class="eyebrow">Portfolio</p><h2 id="work-heading">Selected work<span>.</span></h2></div><a href="#index">View the full index</a></div>
+<div class="featured" id="featured"></div>
+<article id="behind-the-screen" class="studio-lab" aria-labelledby="studio-lab-title">
+ <div class="lab-story">
+  <p class="eyebrow">Behind the screen</p>
+  <h3 id="studio-lab-title">The building<br> under the skin.</h3>
+  <p>On the Stratum Engineering website, a scan lifts the façade to show the systems it normally hides. Here, you control the reveal.</p>
+  <dl>
+   <div><dt>Project</dt><dd>Stratum Engineering</dd></div>
+   <div><dt>Design decision</dt><dd>Keep the camera angle fixed so the exterior and the cutaway line up as you compare them.</dd></div>
+  </dl>
+  <a href="https://stratumengineerings.com/">Visit the original site</a>
+ </div>
+ <figure class="lab-demo">
+  <div class="lab-visual" id="studio-scan-visual">
+   <img class="lab-exterior" src="mj-stratum-lab-exterior.webp" loading="lazy" decoding="async" width="1280" height="794" alt="Exterior of the Stratum project building at dusk">
+   <img class="lab-cutaway" src="mj-stratum-lab-mep-cutaway.webp" loading="lazy" decoding="async" width="1280" height="794" alt="Illustrative cutaway showing ducts, pipework, and cable trays">
+   <span class="lab-divider" aria-hidden="true"></span>
+  </div>
+  <div class="lab-controls" id="studio-scan-controls" hidden>
+   <label for="studio-scan-range">Drag to reveal the building systems</label>
+   <div class="lab-input-row">
+    <button type="button" data-scan-value="0" aria-pressed="false">Exterior</button>
+    <input type="range" min="0" max="100" value="44" id="studio-scan-range" aria-controls="studio-scan-visual">
+    <button type="button" data-scan-value="100" aria-pressed="false">Cutaway</button>
+   </div>
+  </div>
+  <figcaption>Illustrative cutaway. It does not document the building’s installed systems.</figcaption>
+ </figure>
+</article>
+
+</section>
+<section id="index" class="wrap index" aria-labelledby="index-heading">
+<div class="section-head"><div><p class="eyebrow">Explore by type</p><h2 id="index-heading">Project index<span>.</span></h2></div><p id="count" aria-live="polite"></p></div>
+<div class="controls"><div id="filters" aria-label="Filter projects"></div><label class="search">Search projects<input id="search" type="search" placeholder="Search projects"></label></div>
+<ul id="projects"></ul>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="mj-brush-mark.webp" width="40" height="40" alt=""><span>MJ Studios</span></a><a href="https://github.com/miku1113">GitHub profile</a></footer>
+</div>
+</body>
+</html>
