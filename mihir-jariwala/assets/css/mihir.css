@@ -1,0 +1,49 @@
+:root{--color-bg:#101322;--color-surface:#171d30;--color-raised:#202946;--color-line:#394465;--color-ink:#f6f2ea;--color-muted:#babfd4;--color-accent:#afbcff;--color-accent-soft:#d5ddff}
+.folio-hero{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(30px,6vw,105px);align-items:center;min-height: min(590px,70svh)}
+.folio-hero h1{font-size:clamp(4.1rem,11vw,10rem);line-height:.88}
+.folio-portrait{max-width:465px;width:100%;aspect-ratio:4/5;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#384568,#1b233a 66%,#151b2c);border:1px solid var(--color-line)}
+.folio-portrait img{position:absolute;inset:4% 5%;width:90%;height:92%;object-fit:contain}
+.folio-media.mobile{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,30px);background:#293854}
+.folio-media.mobile img{width:auto;max-width:42%;height:88%;object-fit:contain;border-radius:9px}
+.folio-media.web{background:#242e4a;display:flex;align-items:center;justify-content:center}
+.folio-media.web img{width:89%;height:87%;object-fit:cover;object-position:top;border-radius:6px}
+.folio-text-cover{display:grid;align-content:center;gap:12px;padding:clamp(18px,4vw,45px);color:var(--color-ink);background:linear-gradient(140deg,#283452,#171d30);font-size:clamp(1.3rem,3vw,3rem);font-weight:600;line-height:1.2}
+.folio-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px;margin-top:26px}
+.folio-gallery.mobile{grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.folio-gallery.mobile img{max-height:550px;width:auto;margin-inline:auto;border-radius:10px}
+.folio-gallery img{width:100%;height:auto}
+@media(max-width:850px){.folio-hero h1{font-size:clamp(3.4rem,10vw,6.5rem)}}
+@media(max-width:720px){.folio-hero{grid-template-columns:minmax(0,1fr);min-height:0}.folio-hero h1{font-size:clamp(3.3rem,13vw,6.6rem)}.folio-portrait{max-width:390px}.folio-gallery:not(.mobile){grid-template-columns:1fr}.folio-gallery.mobile{gap:10px}}
+
+/* The hero crop is separate from the uncropped portrait on About. */
+.folio-hero .folio-portrait-hero{justify-self:end;max-width:550px;width:100%;aspect-ratio:1.14;border:0;background:none;overflow:hidden;isolation:isolate}
+.folio-orbit{position:absolute;z-index:0;width:91%;aspect-ratio:1;right:-28%;bottom:-59%;border:1px solid #7b8dcd66;border-radius:50%;background:radial-gradient(circle at 35% 22%,#485b963d,#273b7b65 48%,transparent 73%);box-shadow:inset 0 0 86px #7f93f126;mask-image:radial-gradient(ellipse at 23% 22%,#000 12%,#000e 42%,transparent 74%);pointer-events:none}
+.folio-hero .folio-portrait-hero img{z-index:1;inset:0 auto auto 49%;transform:translateX(-50%);width:auto;max-width:none;height:184%;object-fit:initial;mask-image:linear-gradient(#000 45%,transparent 54.35%)}
+.folio-history{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:clamp(24px,7vw,100px);align-items:start;border-top:1px solid var(--color-line);padding-top:25px}
+.folio-history ol{list-style:none;margin:0;padding:0}
+.folio-experience-row{display:grid;grid-template-columns:minmax(125px,.7fr) minmax(0,1.6fr);gap:12px 25px;border-bottom:1px solid var(--color-line);padding:18px 0 23px}
+.folio-experience-row h3{margin:3px 0 7px;font-size:clamp(1.15rem,2.35vw,1.65rem);font-weight:650;line-height:1.18}
+.folio-experience-row>.eyebrow{color:var(--color-accent)}
+.folio-paper{grid-template-columns:1fr}
+@media(max-width:720px){.folio-hero .folio-portrait-hero{width:100%;max-width:440px;justify-self:center}.folio-history,.folio-experience-row{grid-template-columns:minmax(0,1fr)}}
+.folio-hero .folio-portrait-hero{mask-image:linear-gradient(to right,#000 82%,transparent),linear-gradient(to bottom,#000 79%,transparent);mask-composite:intersect}
+
+/* Wide-screen zoom; the phone composition brings the portrait into the title row. */
+@media(min-width:721px){
+  .folio-hero{grid-template-columns:minmax(0,1.29fr) minmax(0,1fr);gap:clamp(26px,4.5vw,76px)}
+  .folio-hero .folio-portrait-hero{max-width:620px;aspect-ratio:1.02}
+  .folio-hero .folio-portrait-hero img{left:47.5%}
+}
+@media(max-width:720px){
+  .folio-home{padding-top:6.2rem}
+  .folio-hero{--portrait-row:clamp(168px,49vw,266px);display:block;position:relative;isolation:isolate}
+  .folio-hero>div:first-child{position:relative;z-index:1}
+  .folio-hero>div:first-child>div:first-child{max-width:59%;min-height:2rem}
+  .folio-hero>div:first-child>div:first-child .eyebrow{font-size:.69rem;letter-spacing:.095em}
+  .folio-hero h1{display:flex;flex-direction:column;justify-content:center;width:57%;min-height:calc(var(--portrait-row) - 46px);margin-block:0;font-size:clamp(1.86rem,9.6vw,4.05rem);line-height:.94;position:relative}
+  .folio-hero>div:first-child>div:last-child{margin-top:.85rem;padding-top:1.05rem}
+  .folio-hero>div:first-child>div:last-child p{max-width:40ch}
+  .folio-hero .folio-portrait-hero{position:absolute;z-index:0;top:-3px;right:-12px;width:56%;max-width:none;height:var(--portrait-row);aspect-ratio:auto;pointer-events:none;mask-image:linear-gradient(to right,transparent,#000 15%,#000 84%,transparent),linear-gradient(to bottom,#000 76%,transparent);mask-composite:intersect}
+  .folio-hero .folio-portrait-hero img{left:53%;top:0;height:184%}
+  .folio-hero .folio-orbit{width:103%;right:-14%;bottom:-52%}
+}
